@@ -9,6 +9,8 @@ int main()
     char display_board[3][3]={{'_', '_', '_'}, {'_', '_', '_'},{'_', '_', '_'}};
     char name1[100], name2[100];
     printf("\n------Welcome to the game of Tic-Tac-Toe------\n");
+    printf("To play your turn, enter the row number and the column number SEPERATED BY SPACE where you want to place your marker.\n");
+    printf("For Example, if you want to place your marker on the first column of the second row, type ""2 1""\n");
     printf("Player 1 name: ");
     if (fgets(name1, sizeof(name1), stdin)==NULL)
         return 1;
