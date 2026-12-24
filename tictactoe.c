@@ -37,49 +37,14 @@ int main()
     
     //Game Begins
     show(display_board);
-
-    //Phase 1: First 4 Moves
-    for (int i=0; i<2; i++)
+    int turn=1;
+    while(turn<10)
     {
         int a=0, b=0;
+        //Player 1's Turn
         do
         {
-            printf("%s's Turn: ", name1);
-            scanf("%d %d", &a, &b);
-            if ((a<1 || a>3) || (b<1 || b>3) || (game_board[a-1][b-1]!=0) )
-            {
-                printf("Illegal Move, Please Try Again!\n");
-            }
-        }
-        while ((a<1 || a>3) || (b<1 || b>3) || (game_board[a-1][b-1]!=0) );
-        display_board[a-1][b-1]='X';    
-        game_board[a-1][b-1]=1;
-        //showi(game_board);
-        show(display_board);
-
-        do
-        {
-            printf("%s's Turn: ", name2);
-            scanf("%d %d", &a, &b);
-           
-            if ((a<1 || a>3) || (b<1 || b>3) || (game_board[a-1][b-1]!=0) )
-            {
-                printf("Illegal Move, Please Try Again!\n");
-            }
-        }
-        while ((a<1 || a>3) || (b<1 || b>3) || (game_board[a-1][b-1]!=0) );
-        display_board[a-1][b-1]='O';    
-        game_board[a-1][b-1]=2;
-        show(display_board);
-        //showi(game_board);
-    }
-    //Phase 2: Last 5 Moves
-    for (int i=0; i<3; i++)
-    {
-        int a=0, b=0;
-        do
-        {
-            printf("%s's Turn: ", name1);
+            printf("%s's Turn: (Turn %d) ", name1, turn);
             scanf("%d %d", &a, &b);
             if ((a<1 || a>3) || (b<1 || b>3) || (game_board[a-1][b-1]!=0) )
             {
@@ -91,22 +56,28 @@ int main()
         game_board[a-1][b-1]=1;
         show(display_board);
         //showi(game_board);
-
-        if (check(game_board)==1)
+        //Player 1 can only win after 4 turns
+        if (turn>4)
         {
-            printf("%s WON!\n", name1);
-            return 0;
+            if (check(game_board)==1)
+            {
+                printf("%s WON!\n", name1);
+                return 0;
+            }
         }
+        turn++;
+
         //Draw after Move 9
-        if (i==2)
+        if (turn==10)
         {
             printf("Draw!\n");
             return 0;
         }
 
+        //PLayer 2's Turn
         do
         {
-            printf("%s's Turn: ", name2);
+            printf("%s's Turn: (Turn %d) ", name2, turn);
             scanf("%d %d", &a, &b);
            
             if ((a<1 || a>3) || (b<1 || b>3) || (game_board[a-1][b-1]!=0) )
@@ -119,12 +90,16 @@ int main()
         game_board[a-1][b-1]=2;
         show(display_board);
         //showi(game_board);
-
-        if (check(game_board)==2)
+        //Player 2 can only win after 5 turns
+        if (turn>5)
         {
-            printf("%s WON!\n", name2);
-            return 0;
+            if (check(game_board)==2)
+            {
+                printf("%s WON!\n", name2);
+                return 0;
+            }
         }
+        turn++;
     }
 }
 
