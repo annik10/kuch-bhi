@@ -4,10 +4,11 @@ void show(char arr[3][3]);
 //void showi(int arr[3][3]);
 int main()
 {
+    const int NAME_MAX=100;
     //0 signifies empty board
     int game_board[3][3]={{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};
     char display_board[3][3]={{'_', '_', '_'}, {'_', '_', '_'},{'_', '_', '_'}};
-    char name1[100], name2[100];
+    char name1[NAME_MAX], name2[NAME_MAX];
     printf("\n------Welcome to the game of Tic-Tac-Toe------\n");
     printf("To play your turn, enter the row number and the column number SEPERATED BY SPACE where you want to place your marker.\n");
     printf("For Example, if you want to place your marker on the first column of the second row, type ""2 1""\n");
