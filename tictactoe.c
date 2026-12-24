@@ -38,10 +38,11 @@ int main()
     while(turn<10)
     {
         int row, col, indx;
+
         //Player 1's Turn
-        do
+        while(true)
         {
-            printf("%s's Turn: ", name1, turn);
+            printf("%s's Turn: ", name1);
             scanf("%d %d", &row, &col);
             row-=1;
             col-=1;
@@ -49,9 +50,13 @@ int main()
             if ((row<0 || row>2) || (col<0 || col>2) || (display_board[indx]!='_') )
             {
                 printf("Illegal Move, Please Try Again!\n");
+                int ch;
+                while ((ch = getchar()) != '\n' && ch != EOF);
             }
+            else
+                break;
         }
-        while ((row<0 || row>2) || (col<0 || col>2) || (display_board[indx]!='_') );
+
         display_board[indx]='X';
         show(display_board);
         //Player 1 can only win after 4 turns
@@ -73,20 +78,23 @@ int main()
         }
 
         //PLayer 2's Turn
-        do
+        while(true)
         {
-            printf("%s's Turn: ", name2, turn);
+            printf("%s's Turn: ", name2);
             scanf("%d %d", &row, &col);
             row-=1;
             col-=1;
             indx=3*row+col;
-           
             if ((row<0 || row>2) || (col<0 || col>2) || (display_board[indx]!='_') )
             {
                 printf("Illegal Move, Please Try Again!\n");
+                int ch;
+                while ((ch = getchar()) != '\n' && ch != EOF);
             }
+            else
+                break;
         }
-        while ((row<0 || row>2) || (col<0 || col>2) || (display_board[indx]!='_') );
+
         display_board[indx]='O';   
         show(display_board);
         //Player 2 can only win after 5 turns
