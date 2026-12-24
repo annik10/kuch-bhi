@@ -43,20 +43,25 @@ int main()
         while(true)
         {
             printf("%s's Turn: ", name1);
-            scanf("%d %d", &row, &col);
-            row-=1;
-            col-=1;
-            indx = 3*row + col;
-            if ((row < 0 || row > 2) || (col < 0 || col > 2) || (display_board[indx] != '_') )
-            {
+            if(scanf("%d %d", &row, &col) != 2)
+            {   
                 printf("Illegal Move, Please Try Again!\n");
                 int ch;
                 while ((ch = getchar()) != '\n' && ch != EOF);
+                continue;
+            }
+            row-=1;
+            col-=1;
+            indx = 3*row + col;
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            if ((row < 0 || row > 2) || (col < 0 || col > 2) || (display_board[indx] != '_') )
+            {
+                printf("Illegal Move, Please Try Again!\n");
             }
             else
                 break;
         }
-
         display_board[indx] = 'X';
         show(display_board);
         //Player 1 can only win after 4 turns
@@ -81,15 +86,21 @@ int main()
         while(true)
         {
             printf("%s's Turn: ", name2);
-            scanf("%d %d", &row, &col);
-            row-=1;
-            col-=1;
-            indx = 3*row + col;
-            if ((row < 0 || row > 2) || (col < 0 || col > 2) || (display_board[indx] != '_') )
-            {
+            if(scanf("%d %d", &row, &col) != 2)
+            {   
                 printf("Illegal Move, Please Try Again!\n");
                 int ch;
                 while ((ch = getchar()) != '\n' && ch != EOF);
+                continue;
+            }
+            row-=1;
+            col-=1;
+            indx = 3*row + col;
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF);
+            if ((row < 0 || row > 2) || (col < 0 || col > 2) || (display_board[indx] != '_') )
+            {
+                printf("Illegal Move, Please Try Again!\n");
             }
             else
                 break;
@@ -113,22 +124,22 @@ int main()
 char check(char arr[9])
 {
     //principal diagonal check
-    if (arr[0] == arr[4] && arr[4] == arr[8])
+    if (arr[0] == arr[4] && arr[4] == arr[8] && arr[0] != '_')
         return arr[0];
     //secondary diagonal check
-    if (arr[2] == arr[4] && arr[4] == arr[6])
+    if (arr[2] == arr[4] && arr[4] == arr[6] && arr[2] != '_')
         return arr[2];
 
     //row check
     for (int i=0; i<7; i+=3)
     {
-        if (arr[i] == arr[i+1] && arr[i+1] == arr[i+2])
+        if (arr[i] == arr[i+1] && arr[i+1] == arr[i+2] && arr[i] != '_')
             return arr[i];
     }
     //column check
     for (int i=0; i<3; i++)
     {
-        if (arr[i] == arr[i+3] && arr[i+3] == arr[i+6])
+        if (arr[i] == arr[i+3] && arr[i+3] == arr[i+6] && arr[i] != '_')
             return arr[i];
     }
     return 'a';
